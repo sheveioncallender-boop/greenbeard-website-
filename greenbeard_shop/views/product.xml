@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="product_form" model="ir.ui.view">
+    <field name="name">product.template.greenbeard</field>
+    <field name="model">product.template</field>
+    <field name="inherit_id" ref="product.product_template_only_form_view"/>
+    <field name="arch" type="xml">
+      <xpath expr="//notebook" position="inside">
+        <page name="greenbeard" string="Greenbeard">
+          <group>
+            <group string="Catalogue">
+              <field name="greenbeard_catalogue"/>
+              <field name="greenbeard_price_verified"/>
+              <field name="greenbeard_source_url" widget="url"/>
+              <field name="greenbeard_source_date"/>
+              <field name="greenbeard_review_notes"/>
+            </group>
+            <group string="Plant Details">
+              <field name="greenbeard_botanical_name"/>
+              <field name="greenbeard_pot_size"/>
+              <field name="greenbeard_light"/>
+              <field name="greenbeard_water"/>
+              <field name="greenbeard_care"/>
+            </group>
+          </group>
+          <div class="alert alert-info" invisible="not greenbeard_catalogue or greenbeard_price_verified">
+            This item is awaiting price review. Confirm the price, tax treatment, size and availability before publishing it or enabling it in POS.
+          </div>
+        </page>
+      </xpath>
+    </field>
+  </record>
+  <record id="catalogue_action" model="ir.actions.act_window">
+    <field name="name">Greenbeard Products</field><field name="res_model">product.template</field>
+    <field name="view_mode">kanban,list,form</field>
+    <field name="domain">[('greenbeard_catalogue', '=', True)]</field>
+    <field name="context">{'default_greenbeard_catalogue': True}</field>
+  </record>
+  <record id="review_action" model="ir.actions.act_window">
+    <field name="name">Products Awaiting Review</field><field name="res_model">product.template</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[('greenbeard_catalogue', '=', True), ('greenbeard_price_verified', '=', False)]</field>
+  </record>
+  <record id="website_action" model="ir.actions.act_url">
+    <field name="name">Greenbeard Website</field><field name="url">/greenbeard</field><field name="target">self</field>
+  </record>
+  <menuitem id="menu_root" name="Greenbeard" sequence="5" web_icon="greenbeard_shop,static/src/img/logo.png" groups="sales_team.group_sale_salesman"/>
+  <menuitem id="menu_catalogue" name="Products" parent="menu_root" action="catalogue_action" sequence="10"/>
+  <menuitem id="menu_review" name="Awaiting Review" parent="menu_root" action="review_action" sequence="20"/>
+  <menuitem id="menu_website" name="Website" parent="menu_root" action="website_action" sequence="30"/>
+</odoo>

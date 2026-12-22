@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="home" name="Green Beard Garden &amp; Gift Shop">
+    <t t-call="website.layout">
+      <t t-set="additional_title">Green Beard | Plants, Gardens &amp; Gifts</t>
+      <t t-set="meta_description">Discover plants, flowers and thoughtful gifts at Green Beard Garden and Gift Shop, 134 Mission Road, Freeport. Ask us about nationwide delivery.</t>
+      <div id="wrap" class="gb-home">
+        <div class="gb-announcement">A little greenery. A lot of happiness. <a href="#visit">Visit us in Freeport <span aria-hidden="true">↗</span></a></div>
+        <section class="gb-hero">
+          <div class="gb-hero-copy">
+            <p class="gb-eyebrow">GREEN BEARD · GARDEN &amp; GIFT SHOP</p>
+            <h1>Make room<br/>for <em>something<br/>beautiful.</em></h1>
+            <p class="gb-intro">A new leaf, a burst of colour, a gift that keeps growing. Find a little inspiration for your home and garden.</p>
+            <div class="gb-actions"><a class="gb-button" href="/shop">Explore the shop <span aria-hidden="true">↗</span></a><a class="gb-text-link" href="#visit">Come say hello</a></div>
+            <div class="gb-hero-note"><span class="gb-note-mark" aria-hidden="true">✳</span><span>Rooted in Freeport.<br/><strong>Growing with you.</strong></span></div>
+          </div>
+          <div class="gb-hero-photo"><img src="/greenbeard_shop/static/src/img/cover.jpg" alt="Green Beard Garden and Gift Shop, with a collection of colourful succulents" fetchpriority="high"/><span class="gb-photo-caption">Find your next green companion.</span></div>
+        </section>
+        <section class="gb-service-strip" aria-label="Shopping with Green Beard">
+          <div><span aria-hidden="true">01</span><p><strong>Visit the garden shop</strong><br/>134 Mission Road, Freeport</p></div>
+          <div><span aria-hidden="true">02</span><p><strong>A gift with a little life</strong><br/>Plants, flowers &amp; thoughtful finds</p></div>
+          <div><span aria-hidden="true">03</span><p><strong>Ask about delivery</strong><br/>Rates depend on your location</p></div>
+        </section>
+        <section class="gb-section" id="collections">
+          <div class="gb-section-heading"><div><p class="gb-eyebrow">FIND YOUR KIND OF GREEN</p><h2>Small joys.<br/><em>Beautiful spaces.</em></h2></div><p>From a flowering favourite to a thoughtful gift, there’s always a reason to bring nature a little closer.</p></div>
+          <div class="gb-editorial-grid">
+            <a href="/shop" class="gb-editorial-card gb-editorial-large"><img src="/greenbeard_shop/static/src/img/rose-lady-of-shalott.jpg" alt="Apricot roses from Green Beard’s collection" loading="lazy"/><div><span>FOR A GARDEN IN BLOOM</span><h3>Flowers &amp; roses</h3><b aria-hidden="true">↗</b></div></a>
+            <a href="/shop" class="gb-editorial-card"><img src="/greenbeard_shop/static/src/img/rose-generous-gardener.jpg" alt="Soft pink roses pictured by Green Beard" loading="lazy"/><div><span>A LITTLE SOMETHING SPECIAL</span><h3>Living gifts</h3><b aria-hidden="true">↗</b></div></a>
+          </div>
+        </section>
+        <section t-if="featured_products" class="gb-section gb-featured">
+          <div class="gb-section-heading"><div><p class="gb-eyebrow">FROM OUR SHOP</p><h2>Find your next <em>favourite.</em></h2></div><a href="/shop" class="gb-text-link">Browse all products ↗</a></div>
+          <div class="gb-product-grid">
+            <a t-foreach="featured_products" t-as="product" t-att-href="product.website_url" class="gb-product-card">
+              <img t-att-src="'/web/image/product.template/%s/image_512' % product.id" t-att-alt="product.name" loading="lazy"/>
+              <h3 t-out="product.name"/><span>View plant <span aria-hidden="true">↗</span></span>
+            </a>
+          </div>
+        </section>
+        <section id="our-story" class="gb-story">
+          <div class="gb-story-image"><img src="/greenbeard_shop/static/src/img/rose-queen-of-sweden.jpg" alt="Pale pink roses in bloom" loading="lazy"/></div>
+          <div class="gb-story-copy"><p class="gb-eyebrow">WELCOME TO GREEN BEARD</p><h2>A little closer<br/>to <em>nature.</em></h2><p>We’re a garden and gift shop in Freeport, Trinidad and Tobago. A place to explore beautiful plants, discover something new and find a thoughtful gift.</p><p>Whether you’re choosing your first plant or adding to a much-loved collection, come browse with us. We’ll help you find something that feels at home.</p><a class="gb-button gb-button-light" href="/contactus">Let’s talk plants ↗</a></div>
+        </section>
+        <section class="gb-section gb-visit" id="visit">
+          <div><p class="gb-eyebrow">COME FOR A VISIT</p><h2>Your next green find<br/>is waiting in <em>Freeport.</em></h2><p>134 Mission Road<br/>Freeport, Trinidad &amp; Tobago</p><a class="gb-button" href="https://www.google.com/maps/search/?api=1&amp;query=Green+Beard+Garden+Gift+Shop+134+Mission+Road+Freeport" target="_blank" rel="noopener">Get directions ↗</a></div>
+          <div class="gb-contact-card"><h3>We’d love to hear from you.</h3><a class="gb-phone" href="tel:+18686155323">(868) 615-5323</a><a href="mailto:sansoucitrading@gmail.com">sansoucitrading@gmail.com</a><hr/><h4>Delivery to your door</h4><p>Nationwide delivery is available. Contact us with your location and the plants you have in mind for a delivery quote.</p><a class="gb-text-link" href="/contactus">Ask about an order ↗</a></div>
+        </section>
+        <section class="gb-social"><p class="gb-eyebrow">A LITTLE INSPIRATION, EVERY DAY</p><h2>See what’s <em>growing.</em></h2><p>New arrivals, fresh blooms and moments from the garden shop.</p><div class="gb-actions"><a class="gb-button gb-button-light" href="https://www.instagram.com/greenbeard2020/" target="_blank" rel="noopener">Instagram ↗</a><a class="gb-text-link" href="https://www.facebook.com/greenbeardgardenandgift/" target="_blank" rel="noopener">Facebook ↗</a></div></section>
+        <div class="gb-credit">Developed by Spxcorp Limited.</div>
+      </div>
+    </t>
+  </template>
+  <template id="plant_details" inherit_id="website_sale.product" name="Greenbeard plant details">
+    <xpath expr="//div[@id='product_details']" position="inside">
+      <div t-if="product.greenbeard_catalogue and (product.greenbeard_light or product.greenbeard_water or product.greenbeard_care or product.greenbeard_pot_size)" class="gb-plant-details mt-4">
+        <h3>Getting to know your plant</h3>
+        <p t-if="product.greenbeard_botanical_name"><strong>Botanical name: </strong><span t-field="product.greenbeard_botanical_name"/></p>
+        <p t-if="product.greenbeard_pot_size"><strong>Pot size: </strong><span t-field="product.greenbeard_pot_size"/></p>
+        <p t-if="product.greenbeard_light"><strong>Light: </strong><span t-field="product.greenbeard_light"/></p>
+        <p t-if="product.greenbeard_water"><strong>Water: </strong><span t-field="product.greenbeard_water"/></p>
+        <p t-if="product.greenbeard_care" class="text-prewrap" t-field="product.greenbeard_care"/>
+      </div>
+    </xpath>
+  </template>
+</odoo>

@@ -1,0 +1,252 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo noupdate="1">
+  <record id="category_roses" model="product.category">
+    <field name="name">Roses</field>
+  </record>
+  <record id="public_roses" model="product.public.category">
+    <field name="name">Roses</field>
+  </record>
+  <record id="pos_roses" model="pos.category">
+    <field name="name">Roses</field>
+  </record>
+  <record id="rose_thomas_a_becket" model="product.template">
+    <field name="name">Rose — Thomas à Becket</field>
+    <field name="default_code">GB-ROSE-001</field>
+    <field name="type">consu</field>
+    <field name="list_price">0</field>
+    <field name="greenbeard_source_url">https://www.facebook.com/photo.php?fbid=1764363672365101&amp;set=pb.100063744540457.-2207520000&amp;type=3</field>
+    <field name="greenbeard_source_date">2026-11-17</field>
+    <field name="greenbeard_review_notes">Name and image sourced from Green Beard Facebook post. Current price, pot size, stock quantity and tax treatment need confirmation.</field>
+    <field name="description_sale">Rose — Thomas à Becket. Plant appearance varies with growth and flowering stage.</field>
+    <field name="greenbeard_catalogue" eval="True"/>
+    <field name="greenbeard_price_verified" eval="False"/>
+    <field name="sale_ok" eval="True"/>
+    <field name="purchase_ok" eval="True"/>
+    <field name="is_storable" eval="True"/>
+    <field name="is_published" eval="False"/>
+    <field name="available_in_pos" eval="False"/>
+    <field name="allow_out_of_stock_order" eval="False"/>
+    <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    <field name="supplier_taxes_id" eval="[(5, 0, 0)]"/>
+    <field name="public_categ_ids" eval="[(4, ref('public_roses'))]"/>
+    <field name="pos_categ_ids" eval="[(4, ref('pos_roses'))]"/>
+    <field name="categ_id" ref="category_roses"/>
+    <field name="image_1920" type="base64" file="greenbeard_shop/static/src/img/rose-thomas-a-becket.jpg"/>
+  </record>
+  <record id="rose_lady_of_shalott" model="product.template">
+    <field name="name">Rose — Lady of Shalott</field>
+    <field name="default_code">GB-ROSE-002</field>
+    <field name="type">consu</field>
+    <field name="list_price">0</field>
+    <field name="greenbeard_source_url">https://www.facebook.com/photo/?fbid=1764363662365102&amp;set=pb.100063744540457.-2207520000</field>
+    <field name="greenbeard_source_date">2026-11-17</field>
+    <field name="greenbeard_review_notes">Name and image sourced from Green Beard Facebook post. Current price, pot size, stock quantity and tax treatment need confirmation.</field>
+    <field name="description_sale">Rose — Lady of Shalott. Plant appearance varies with growth and flowering stage.</field>
+    <field name="greenbeard_catalogue" eval="True"/>
+    <field name="greenbeard_price_verified" eval="False"/>
+    <field name="sale_ok" eval="True"/>
+    <field name="purchase_ok" eval="True"/>
+    <field name="is_storable" eval="True"/>
+    <field name="is_published" eval="False"/>
+    <field name="available_in_pos" eval="False"/>
+    <field name="allow_out_of_stock_order" eval="False"/>
+    <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    <field name="supplier_taxes_id" eval="[(5, 0, 0)]"/>
+    <field name="public_categ_ids" eval="[(4, ref('public_roses'))]"/>
+    <field name="pos_categ_ids" eval="[(4, ref('pos_roses'))]"/>
+    <field name="categ_id" ref="category_roses"/>
+    <field name="image_1920" type="base64" file="greenbeard_shop/static/src/img/rose-lady-of-shalott.jpg"/>
+  </record>
+  <record id="rose_bring_me_sunshine" model="product.template">
+    <field name="name">Rose — Bring Me Sunshine</field>
+    <field name="default_code">GB-ROSE-003</field>
+    <field name="type">consu</field>
+    <field name="list_price">0</field>
+    <field name="greenbeard_source_url">https://www.facebook.com/photo/?fbid=1764363652365103&amp;set=pb.100063744540457.-2207520000</field>
+    <field name="greenbeard_source_date">2026-11-17</field>
+    <field name="greenbeard_review_notes">Name and image sourced from Green Beard Facebook post. Current price, pot size, stock quantity and tax treatment need confirmation.</field>
+    <field name="description_sale">Rose — Bring Me Sunshine. Plant appearance varies with growth and flowering stage.</field>
+    <field name="greenbeard_catalogue" eval="True"/>
+    <field name="greenbeard_price_verified" eval="False"/>
+    <field name="sale_ok" eval="True"/>
+    <field name="purchase_ok" eval="True"/>
+    <field name="is_storable" eval="True"/>
+    <field name="is_published" eval="False"/>
+    <field name="available_in_pos" eval="False"/>
+    <field name="allow_out_of_stock_order" eval="False"/>
+    <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    <field name="supplier_taxes_id" eval="[(5, 0, 0)]"/>
+    <field name="public_categ_ids" eval="[(4, ref('public_roses'))]"/>
+    <field name="pos_categ_ids" eval="[(4, ref('pos_roses'))]"/>
+    <field name="categ_id" ref="category_roses"/>
+    <field name="image_1920" type="base64" file="greenbeard_shop/static/src/img/rose-bring-me-sunshine.jpg"/>
+  </record>
+  <record id="rose_golden_celebration" model="product.template">
+    <field name="name">Rose — Golden Celebration</field>
+    <field name="default_code">GB-ROSE-004</field>
+    <field name="type">consu</field>
+    <field name="list_price">0</field>
+    <field name="greenbeard_source_url">https://www.facebook.com/photo/?fbid=1764363649031770&amp;set=pb.100063744540457.-2207520000</field>
+    <field name="greenbeard_source_date">2026-11-17</field>
+    <field name="greenbeard_review_notes">Name and image sourced from Green Beard Facebook post. Current price, pot size, stock quantity and tax treatment need confirmation.</field>
+    <field name="description_sale">Rose — Golden Celebration. Plant appearance varies with growth and flowering stage.</field>
+    <field name="greenbeard_catalogue" eval="True"/>
+    <field name="greenbeard_price_verified" eval="False"/>
+    <field name="sale_ok" eval="True"/>
+    <field name="purchase_ok" eval="True"/>
+    <field name="is_storable" eval="True"/>
+    <field name="is_published" eval="False"/>
+    <field name="available_in_pos" eval="False"/>
+    <field name="allow_out_of_stock_order" eval="False"/>
+    <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    <field name="supplier_taxes_id" eval="[(5, 0, 0)]"/>
+    <field name="public_categ_ids" eval="[(4, ref('public_roses'))]"/>
+    <field name="pos_categ_ids" eval="[(4, ref('pos_roses'))]"/>
+    <field name="categ_id" ref="category_roses"/>
+    <field name="image_1920" type="base64" file="greenbeard_shop/static/src/img/rose-golden-celebration.jpg"/>
+  </record>
+  <record id="rose_roald_dahl" model="product.template">
+    <field name="name">Rose — Roald Dahl</field>
+    <field name="default_code">GB-ROSE-005</field>
+    <field name="type">consu</field>
+    <field name="list_price">0</field>
+    <field name="greenbeard_source_url">https://www.facebook.com/photo/?fbid=1764363642365104&amp;set=pb.100063744540457.-2207520000</field>
+    <field name="greenbeard_source_date">2026-11-17</field>
+    <field name="greenbeard_review_notes">Name and image sourced from Green Beard Facebook post. Current price, pot size, stock quantity and tax treatment need confirmation.</field>
+    <field name="description_sale">Rose — Roald Dahl. Plant appearance varies with growth and flowering stage.</field>
+    <field name="greenbeard_catalogue" eval="True"/>
+    <field name="greenbeard_price_verified" eval="False"/>
+    <field name="sale_ok" eval="True"/>
+    <field name="purchase_ok" eval="True"/>
+    <field name="is_storable" eval="True"/>
+    <field name="is_published" eval="False"/>
+    <field name="available_in_pos" eval="False"/>
+    <field name="allow_out_of_stock_order" eval="False"/>
+    <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    <field name="supplier_taxes_id" eval="[(5, 0, 0)]"/>
+    <field name="public_categ_ids" eval="[(4, ref('public_roses'))]"/>
+    <field name="pos_categ_ids" eval="[(4, ref('pos_roses'))]"/>
+    <field name="categ_id" ref="category_roses"/>
+    <field name="image_1920" type="base64" file="greenbeard_shop/static/src/img/rose-roald-dahl.jpg"/>
+  </record>
+  <record id="rose_generous_gardener" model="product.template">
+    <field name="name">Rose — The Generous Gardener</field>
+    <field name="default_code">GB-ROSE-006</field>
+    <field name="type">consu</field>
+    <field name="list_price">0</field>
+    <field name="greenbeard_source_url">https://www.facebook.com/photo/?fbid=1764363635698438&amp;set=pb.100063744540457.-2207520000</field>
+    <field name="greenbeard_source_date">2026-11-17</field>
+    <field name="greenbeard_review_notes">Name and image sourced from Green Beard Facebook post. Current price, pot size, stock quantity and tax treatment need confirmation.</field>
+    <field name="description_sale">Rose — The Generous Gardener. Plant appearance varies with growth and flowering stage.</field>
+    <field name="greenbeard_catalogue" eval="True"/>
+    <field name="greenbeard_price_verified" eval="False"/>
+    <field name="sale_ok" eval="True"/>
+    <field name="purchase_ok" eval="True"/>
+    <field name="is_storable" eval="True"/>
+    <field name="is_published" eval="False"/>
+    <field name="available_in_pos" eval="False"/>
+    <field name="allow_out_of_stock_order" eval="False"/>
+    <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    <field name="supplier_taxes_id" eval="[(5, 0, 0)]"/>
+    <field name="public_categ_ids" eval="[(4, ref('public_roses'))]"/>
+    <field name="pos_categ_ids" eval="[(4, ref('pos_roses'))]"/>
+    <field name="categ_id" ref="category_roses"/>
+    <field name="image_1920" type="base64" file="greenbeard_shop/static/src/img/rose-generous-gardener.jpg"/>
+  </record>
+  <record id="rose_gertrude_jekyll" model="product.template">
+    <field name="name">Rose — Gertrude Jekyll</field>
+    <field name="default_code">GB-ROSE-007</field>
+    <field name="type">consu</field>
+    <field name="list_price">0</field>
+    <field name="greenbeard_source_url">https://www.facebook.com/photo/?fbid=1764363629031772&amp;set=pb.100063744540457.-2207520000</field>
+    <field name="greenbeard_source_date">2026-11-17</field>
+    <field name="greenbeard_review_notes">Name and image sourced from Green Beard Facebook post. Current price, pot size, stock quantity and tax treatment need confirmation.</field>
+    <field name="description_sale">Rose — Gertrude Jekyll. Plant appearance varies with growth and flowering stage.</field>
+    <field name="greenbeard_catalogue" eval="True"/>
+    <field name="greenbeard_price_verified" eval="False"/>
+    <field name="sale_ok" eval="True"/>
+    <field name="purchase_ok" eval="True"/>
+    <field name="is_storable" eval="True"/>
+    <field name="is_published" eval="False"/>
+    <field name="available_in_pos" eval="False"/>
+    <field name="allow_out_of_stock_order" eval="False"/>
+    <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    <field name="supplier_taxes_id" eval="[(5, 0, 0)]"/>
+    <field name="public_categ_ids" eval="[(4, ref('public_roses'))]"/>
+    <field name="pos_categ_ids" eval="[(4, ref('pos_roses'))]"/>
+    <field name="categ_id" ref="category_roses"/>
+    <field name="image_1920" type="base64" file="greenbeard_shop/static/src/img/rose-gertrude-jekyll.jpg"/>
+  </record>
+  <record id="rose_summer_song" model="product.template">
+    <field name="name">Rose — Summer Song</field>
+    <field name="default_code">GB-ROSE-008</field>
+    <field name="type">consu</field>
+    <field name="list_price">0</field>
+    <field name="greenbeard_source_url">https://www.facebook.com/photo/?fbid=1764363622365106&amp;set=pb.100063744540457.-2207520000</field>
+    <field name="greenbeard_source_date">2026-11-17</field>
+    <field name="greenbeard_review_notes">Name and image sourced from Green Beard Facebook post. Current price, pot size, stock quantity and tax treatment need confirmation.</field>
+    <field name="description_sale">Rose — Summer Song. Plant appearance varies with growth and flowering stage.</field>
+    <field name="greenbeard_catalogue" eval="True"/>
+    <field name="greenbeard_price_verified" eval="False"/>
+    <field name="sale_ok" eval="True"/>
+    <field name="purchase_ok" eval="True"/>
+    <field name="is_storable" eval="True"/>
+    <field name="is_published" eval="False"/>
+    <field name="available_in_pos" eval="False"/>
+    <field name="allow_out_of_stock_order" eval="False"/>
+    <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    <field name="supplier_taxes_id" eval="[(5, 0, 0)]"/>
+    <field name="public_categ_ids" eval="[(4, ref('public_roses'))]"/>
+    <field name="pos_categ_ids" eval="[(4, ref('pos_roses'))]"/>
+    <field name="categ_id" ref="category_roses"/>
+    <field name="image_1920" type="base64" file="greenbeard_shop/static/src/img/rose-summer-song.jpg"/>
+  </record>
+  <record id="rose_queen_of_sweden" model="product.template">
+    <field name="name">Rose — Queen of Sweden</field>
+    <field name="default_code">GB-ROSE-009</field>
+    <field name="type">consu</field>
+    <field name="list_price">0</field>
+    <field name="greenbeard_source_url">https://www.facebook.com/photo/?fbid=1764363609031774&amp;set=pb.100063744540457.-2207520000</field>
+    <field name="greenbeard_source_date">2026-11-17</field>
+    <field name="greenbeard_review_notes">Name and image sourced from Green Beard Facebook post. Current price, pot size, stock quantity and tax treatment need confirmation.</field>
+    <field name="description_sale">Rose — Queen of Sweden. Plant appearance varies with growth and flowering stage.</field>
+    <field name="greenbeard_catalogue" eval="True"/>
+    <field name="greenbeard_price_verified" eval="False"/>
+    <field name="sale_ok" eval="True"/>
+    <field name="purchase_ok" eval="True"/>
+    <field name="is_storable" eval="True"/>
+    <field name="is_published" eval="False"/>
+    <field name="available_in_pos" eval="False"/>
+    <field name="allow_out_of_stock_order" eval="False"/>
+    <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    <field name="supplier_taxes_id" eval="[(5, 0, 0)]"/>
+    <field name="public_categ_ids" eval="[(4, ref('public_roses'))]"/>
+    <field name="pos_categ_ids" eval="[(4, ref('pos_roses'))]"/>
+    <field name="categ_id" ref="category_roses"/>
+    <field name="image_1920" type="base64" file="greenbeard_shop/static/src/img/rose-queen-of-sweden.jpg"/>
+  </record>
+  <record id="rose_claire_austin" model="product.template">
+    <field name="name">Rose — Claire Austin</field>
+    <field name="default_code">GB-ROSE-010</field>
+    <field name="type">consu</field>
+    <field name="list_price">0</field>
+    <field name="greenbeard_source_url">https://www.facebook.com/photo/?fbid=1764363602365108&amp;set=pb.100063744540457.-2207520000</field>
+    <field name="greenbeard_source_date">2026-11-17</field>
+    <field name="greenbeard_review_notes">Name and image sourced from Green Beard Facebook post. Current price, pot size, stock quantity and tax treatment need confirmation.</field>
+    <field name="description_sale">Rose — Claire Austin. Plant appearance varies with growth and flowering stage.</field>
+    <field name="greenbeard_catalogue" eval="True"/>
+    <field name="greenbeard_price_verified" eval="False"/>
+    <field name="sale_ok" eval="True"/>
+    <field name="purchase_ok" eval="True"/>
+    <field name="is_storable" eval="True"/>
+    <field name="is_published" eval="False"/>
+    <field name="available_in_pos" eval="False"/>
+    <field name="allow_out_of_stock_order" eval="False"/>
+    <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    <field name="supplier_taxes_id" eval="[(5, 0, 0)]"/>
+    <field name="public_categ_ids" eval="[(4, ref('public_roses'))]"/>
+    <field name="pos_categ_ids" eval="[(4, ref('pos_roses'))]"/>
+    <field name="categ_id" ref="category_roses"/>
+    <field name="image_1920" type="base64" file="greenbeard_shop/static/src/img/rose-claire-austin.jpg"/>
+  </record>
+</odoo>

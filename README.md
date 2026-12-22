@@ -8,19 +8,13 @@ Connect this repository's **main** branch to **greenbeard.spxcorp.site** in Clou
 
 Installation sets the default website homepage to `/greenbeard`, installs the client-supplied logo, fills the verified public company contact details and adds the Greenbeard catalogue menu. Native Odoo handles the shop, checkout, portal, quotations, stock and payments. Payment providers and delivery charges require business configuration before launch. The homepage states that delivery charges depend on location; it does not promise free delivery.
 
-## Initial catalogue
+## Shared native products
 
-Ten named rose varieties and their matching photos were sourced from Green Beard's public Facebook posts dated 17 November 2026. See `docs/product-sources.json`. **All ten start unpublished and unavailable in POS** because their current selling prices were not visible. Zero is an internal placeholder, not an advertised free price. No stock, costs, tax rates or sales were invented.
+The ten rose records are native `product.template` records shared by Inventory, Sales, Website and POS. The separate Greenbeard product menu and approval tab are inactive. There is no price-verification constraint. Use **Inventory → Products → Products** to manage the photos, price, stock, website publication and Point of Sale checkbox on the same record.
 
-Go to **Greenbeard → Awaiting Review**, open each product and:
+On 22 December 2026 the owner requested starter prices and availability on both Website and POS. The version 19.0.1.2.0 migration publishes the existing ten records and enables them in POS, assigning **TT$250.00 each** on the TTD target instance where the prior price was zero. Any already-positive price is preserved. These are owner-requested starter prices, not verified public-post prices. The note and original image source are recorded in each product’s internal notes. Normal edits and future upgrades preserve those prices. No stock quantities or tax rates were invented. Online stock restrictions remain native Odoo behaviour until actual stock is entered.
 
-1. Confirm the current selling price, applicable tax treatment, pot size and current availability.
-2. Enter the price and actual applicable taxes in Odoo. The imported records contain no tax assumptions.
-3. Enter actual opening quantities through Inventory, if appropriate.
-4. On the Greenbeard tab, select **Price Verified** after review.
-5. Enable **Available in POS** and/or publish the item to the website.
-
-Publication/POS activation is rejected if a catalogue product has no verified positive price. Updates preserve edited product data (`noupdate`). New products can be created using the native Odoo form. Source links and review notes are internal-user fields. Optional botanical name, pot size, light, watering and care fields appear on product pages when filled.
+The upgrade updates the existing IDs; it does not duplicate products. The code addon supplies website/back-office branding and assets; it is no longer shown as a separate product-management app. Do not uninstall it to remove a product menu, because the website and logo depend on these assets.
 
 ## Branding
 
@@ -28,6 +22,6 @@ The supplied 22 December logo is kept as `logo.webp` and a lossless PNG format c
 
 ## Validation and limitations
 
-The GitHub Actions workflow installs the module on official Odoo 19 and PostgreSQL 16, runs publication/POS guard tests and checks the public homepage. See workflow results for runtime validation. Syntax checks alone do not establish a successful installation.
+The GitHub Actions workflow installs the module on official Odoo 19 and PostgreSQL 16, checks native product editing and shared Website/POS availability and checks the public homepage. See workflow results for runtime validation. Syntax checks alone do not establish a successful installation.
 
 No external customer messages are sent. No payment gateway credentials are stored here. Uninstall restores the prior homepage when still owned by the module. Back up the database before uninstalling: Odoo can remove module-owned catalogue records, and custom product fields are removed. Native sales and accounting retention rules still apply.

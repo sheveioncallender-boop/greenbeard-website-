@@ -1,34 +1,43 @@
 from odoo.tests import TransactionCase, HttpCase, tagged
-from odoo.exceptions import ValidationError
 
 
 @tagged('post_install', '-at_install')
 class TestCatalogue(TransactionCase):
-    def test_imports_have_photos_and_no_invented_prices_or_stock(self):
+    def test_products_are_shared_with_website_and_pos(self):
         products = self.env['product.template'].search([('greenbeard_catalogue', '=', True)])
         self.assertEqual(len(products), 10)
         for product in products:
             self.assertTrue(product.image_1920)
-            self.assertTrue(product.greenbeard_source_url)
-            self.assertFalse(product.is_published)
-            self.assertFalse(product.available_in_pos)
-            self.assertFalse(product.greenbeard_price_verified)
-            self.assertEqual(product.list_price, 0)
+            self.assertTrue(product.is_published)
+            self.assertTrue(product.available_in_pos)
+            self.assertEqual(product.list_price, 250)
             self.assertEqual(product.qty_available, 0)
+        self.assertFalse(self.env.ref('greenbeard_shop.menu_root').active)
+        self.assertFalse(self.env.ref('greenbeard_shop.product_form').active)
 
-    def test_pending_price_cannot_be_published_or_used_in_pos(self):
+    def test_native_price_edit_does_not_require_custom_approval(self):
         product = self.env.ref('greenbeard_shop.rose_claire_austin')
-        for values in ({'is_published': True}, {'available_in_pos': True},
-                       {'greenbeard_price_verified': True, 'is_published': True}):
-            with self.assertRaises(ValidationError), self.cr.savepoint():
-                product.write(values)
-        product.write({'list_price': 100, 'greenbeard_price_verified': True,
+        product.write({'greenbeard_price_verified': False, 'list_price': 275,
                        'is_published': True, 'available_in_pos': True})
+        self.assertEqual(product.list_price, 275)
+        from ..hooks import activate_native_catalogue
+        before_ids = self.env['product.template'].search([]).ids
+        activate_native_catalogue(self.env)
+        self.assertEqual(product.list_price, 275)
+        self.assertEqual(before_ids, self.env['product.template'].search([]).ids)
+
+    def test_existing_catalogue_is_upgraded_without_duplicates(self):
+        from ..hooks import activate_native_catalogue
+        self.env['ir.config_parameter'].search([
+            ('key', '=', 'greenbeard_shop.native_catalogue_v1')]).unlink()
+        product = self.env.ref('greenbeard_shop.rose_claire_austin')
+        product.write({'list_price': 0, 'is_published': False, 'available_in_pos': False})
+        before_ids = self.env['product.template'].search([]).ids
+        activate_native_catalogue(self.env)
+        self.assertEqual(before_ids, self.env['product.template'].search([]).ids)
+        self.assertEqual(product.list_price, 250)
         self.assertTrue(product.is_published)
-        with self.assertRaises(ValidationError), self.cr.savepoint():
-            product.write({'list_price': 0})
-        product.write({'is_published': False, 'available_in_pos': False,
-                       'greenbeard_price_verified': False})
+        self.assertTrue(product.available_in_pos)
 
     def test_setup_is_idempotent(self):
         from ..hooks import post_init_hook
@@ -45,12 +54,12 @@ class TestCatalogue(TransactionCase):
 
 @tagged('post_install', '-at_install')
 class TestHomepage(HttpCase):
-    def test_homepage_renders_without_publishing_pending_products(self):
+    def test_homepage_renders_with_shared_products(self):
         response = self.url_open('/greenbeard')
         self.assertEqual(response.status_code, 200)
         self.assertIn('Make room', response.text)
         self.assertIn('Developed by Spxcorp Limited.', response.text)
-        self.assertNotIn('Rose — Claire Austin', response.text)
+        self.assertIn('Rose — Thomas', response.text)
 
     def test_contact_page_has_real_details_and_native_form(self):
         response = self.url_open('/contactus')
@@ -61,8 +70,8 @@ class TestHomepage(HttpCase):
         self.assertNotIn('555-555', response.text)
         self.assertNotIn('Fake Buena Vista', response.text)
 
-    def test_public_shop_hides_pending_prices_and_products(self):
+    def test_public_shop_shows_shared_products(self):
         response = self.url_open('/shop')
         self.assertEqual(response.status_code, 200)
-        self.assertNotIn('Rose — Claire Austin', response.text)
-        self.assertNotIn('Rose — Thomas', response.text)
+        self.assertIn('Rose — Claire Austin', response.text)
+        self.assertIn('Rose — Thomas', response.text)

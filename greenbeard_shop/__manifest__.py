@@ -1,6 +1,6 @@
 {
-    'name': 'Greenbeard — Garden Shop & Website',
-    'version': '19.0.1.1.0',
+    'name': 'Greenbeard — Website & Branding',
+    'version': '19.0.1.2.0',
     'category': 'Website/eCommerce',
     'summary': 'Green Beard website, plant catalogue and retail setup',
     'author': 'Spxcorp Limited',
@@ -14,6 +14,6 @@
     },
     'post_init_hook': 'post_init_hook',
     'uninstall_hook': 'uninstall_hook',
-    'application': True,
+    'application': False,
     'installable': True,
 }

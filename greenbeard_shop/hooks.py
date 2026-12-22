@@ -46,6 +46,7 @@ def post_init_hook(env):
     pos.write({'receipt_header': 'Green Beard Garden & Gift Shop\n134 Mission Road, Freeport\n(868) 615-5323',
                'receipt_footer': 'Thank you for growing with Green Beard.\nDeveloped by Spxcorp Limited.'})
     params.set_param(SNAPSHOT, json.dumps(old))
+    activate_native_catalogue(env)
 
 
 def uninstall_hook(env):
@@ -57,3 +58,28 @@ def uninstall_hook(env):
         if site and site.homepage_url == '/greenbeard':
             site.write({'name': old['name'], 'homepage_url': old['homepage_url'], 'logo': old['logo']})
         params.search([('key', '=', SNAPSHOT)]).unlink()
+
+
+def activate_native_catalogue(env):
+    """One-time user-authorized publication of existing shared product records."""
+    marker = MODULE + '.native_catalogue_v1'
+    params = env['ir.config_parameter'].sudo()
+    if params.get_param(marker):
+        return
+    references = env['ir.model.data'].search([
+        ('module', '=', MODULE), ('model', '=', 'product.template'),
+        ('name', '=like', 'rose_%'),
+    ])
+    products = env['product.template'].browse(references.mapped('res_id')).exists()
+    for product in products:
+        values = {'is_published': True, 'available_in_pos': True}
+        if product.list_price <= 0:
+            values['list_price'] = 250.0
+            note = ('Starter selling price: 250.00 in the company currency, selected at the '
+                    'owner’s request on 22 December 2026. This is not a price verified from '
+                    'the business’s public posts. Adjust the price normally in Inventory.')
+            values['description'] = (product.description or '') + '\n' + note
+        if product.greenbeard_source_url and product.greenbeard_source_url not in (product.description or ''):
+            values['description'] = (values.get('description', product.description) or '') + '\nSource photo: ' + product.greenbeard_source_url
+        product.write(values)
+    params.set_param(marker, True)

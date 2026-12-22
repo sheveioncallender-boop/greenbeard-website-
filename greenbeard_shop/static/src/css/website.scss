@@ -76,3 +76,22 @@
  .gb-home { .gb-announcement { font-size:10px; padding:12px 15px; }.gb-announcement a { margin-left:10px; }.gb-hero { grid-template-columns:1fr; }.gb-hero-copy { padding:40px 7% 28px; }h1 { font-size:3.8rem; }.gb-intro { max-width:none; }.gb-hero-photo { min-height:370px; margin:0 7% 30px; border-radius:42% 42% 2px 2px; }.gb-hero-note { margin-top:28px; }.gb-service-strip { grid-template-columns:1fr; padding:25px 7%; gap:20px; }.gb-service-strip>div { gap:20px; }.gb-section { padding:52px 7%; }.gb-section-heading { display:block; }.gb-section-heading>p { margin-top:24px; }.gb-editorial-grid { grid-template-columns:1fr; gap:20px; }.gb-editorial-card { min-height:380px; }.gb-story { grid-template-columns:1fr; }.gb-story-image { min-height:0; height:360px; }.gb-story-copy { padding:45px 7%; }.gb-visit { grid-template-columns:1fr; gap:35px; }.gb-social { padding:45px 7%; }.gb-social h2 { font-size:2.6rem; }.gb-product-grid { gap:15px; }.gb-product-card h3 { font-size:14px; }.gb-actions { gap:22px; }.gb-button { padding:15px 22px; } }
 }
 @media (prefers-reduced-motion: reduce) { .gb-home * { transition:none!important; scroll-behavior:auto!important; } }
+
+.gb-site {
+  --bs-primary: #294b34; --bs-primary-rgb: 41,75,52;
+  #top { background:#fff; }
+  #top .navbar { padding-top:12px; padding-bottom:12px; }
+  #top .navbar-brand img { height:70px; max-height:70px; width:auto; object-fit:contain; }
+  #top .nav-link { color:#294b34; font-size:14px; }
+  .btn-primary { --bs-btn-bg:#294b34; --bs-btn-border-color:#294b34; --bs-btn-hover-bg:#3d6244; --bs-btn-hover-border-color:#3d6244; --bs-btn-active-bg:#294b34; --bs-btn-active-border-color:#294b34; }
+  .gb-footer { background:#f6f4ec; color:#294b34; padding:55px 6% 0; }
+  .gb-footer-grid { display:grid; grid-template-columns:1.25fr .8fr 1.3fr .7fr; gap:35px; padding-bottom:40px; }
+  .gb-footer img { max-width:100%; object-fit:contain; background:white; border-radius:3px; }
+  .gb-footer h2 { font-size:14px; font-weight:600; margin:15px 0 24px; }
+  .gb-footer p { font-size:12px; line-height:1.8; margin-top:15px; }
+  .gb-footer a { display:block; color:inherit; font-size:12px; margin:12px 0; text-decoration:none; overflow-wrap:anywhere; }
+  .gb-footer a:hover { text-decoration:underline; }
+  .gb-footer-credit { padding:22px 0; border-top:1px solid #d9ded0; font-size:11px; text-align:center; }
+}
+@media(max-width:767px) { .gb-site { #top .navbar-brand img {height:54px;max-height:54px;} .gb-footer-grid{grid-template-columns:1fr 1fr;gap:22px;} .gb-footer{padding:35px 7% 0;} } }
+@media(max-width:380px) { .gb-site .gb-footer-grid{grid-template-columns:1fr;} }

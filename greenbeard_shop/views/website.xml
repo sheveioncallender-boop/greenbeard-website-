@@ -46,19 +46,42 @@
           <div class="gb-contact-card"><h3>We’d love to hear from you.</h3><a class="gb-phone" href="tel:+18686155323">(868) 615-5323</a><a href="mailto:sansoucitrading@gmail.com">sansoucitrading@gmail.com</a><hr/><h4>Delivery to your door</h4><p>Nationwide delivery is available. Contact us with your location and the plants you have in mind for a delivery quote.</p><a class="gb-text-link" href="/contactus">Ask about an order ↗</a></div>
         </section>
         <section class="gb-social"><p class="gb-eyebrow">A LITTLE INSPIRATION, EVERY DAY</p><h2>See what’s <em>growing.</em></h2><p>New arrivals, fresh blooms and moments from the garden shop.</p><div class="gb-actions"><a class="gb-button gb-button-light" href="https://www.instagram.com/greenbeard2020/" target="_blank" rel="noopener">Instagram ↗</a><a class="gb-text-link" href="https://www.facebook.com/greenbeardgardenandgift/" target="_blank" rel="noopener">Facebook ↗</a></div></section>
-        <div class="gb-credit">Developed by Spxcorp Limited.</div>
       </div>
     </t>
   </template>
   <template id="plant_details" inherit_id="website_sale.product" name="Greenbeard plant details">
     <xpath expr="//div[@id='product_details']" position="inside">
-      <div t-if="product.greenbeard_catalogue and (product.greenbeard_light or product.greenbeard_water or product.greenbeard_care or product.greenbeard_pot_size)" class="gb-plant-details mt-4">
+      <div t-if="product.greenbeard_catalogue and (product.greenbeard_botanical_name or product.greenbeard_light or product.greenbeard_water or product.greenbeard_care or product.greenbeard_pot_size)" class="gb-plant-details mt-4">
         <h3>Getting to know your plant</h3>
         <p t-if="product.greenbeard_botanical_name"><strong>Botanical name: </strong><span t-field="product.greenbeard_botanical_name"/></p>
         <p t-if="product.greenbeard_pot_size"><strong>Pot size: </strong><span t-field="product.greenbeard_pot_size"/></p>
         <p t-if="product.greenbeard_light"><strong>Light: </strong><span t-field="product.greenbeard_light"/></p>
         <p t-if="product.greenbeard_water"><strong>Water: </strong><span t-field="product.greenbeard_water"/></p>
         <p t-if="product.greenbeard_care" class="text-prewrap" t-field="product.greenbeard_care"/>
+      </div>
+    </xpath>
+  </template>
+  <template id="brand_layout" inherit_id="website.layout" name="Greenbeard website styling" priority="40">
+    <xpath expr="//body" position="attributes">
+      <attribute name="t-attf-class" add="{{ 'gb-site' if website.greenbeard_brand else '' }}" separator=" "/>
+    </xpath>
+    <xpath expr="//div[hasclass('o_footer_copyright')]" position="attributes">
+      <attribute name="t-if">not website.greenbeard_brand</attribute>
+    </xpath>
+  </template>
+  <template id="brand_footer" inherit_id="website.footer_custom" name="Greenbeard footer" priority="40">
+    <xpath expr="//div[@id='footer']" position="attributes">
+      <attribute name="t-if">not no_footer and not website.greenbeard_brand</attribute>
+    </xpath>
+    <xpath expr="//div[@id='footer']" position="after">
+      <div t-if="website.greenbeard_brand and not no_footer" id="greenbeard_footer" class="gb-footer">
+        <div class="gb-footer-grid">
+          <div><a href="/" aria-label="Green Beard home"><img src="/greenbeard_shop/static/src/img/logo.webp" alt="Green Beard Garden and Gift Shop" width="180" height="128" loading="lazy"/></a><p>A little greenery. A lot of happiness.</p></div>
+          <div><h2>Explore</h2><a href="/shop">Shop plants</a><a href="/greenbeard#our-story">Our story</a><a href="/greenbeard#visit">Visit &amp; delivery</a><a href="/contactus">Contact us</a></div>
+          <div><h2>Find us in Freeport</h2><p>134 Mission Road<br/>Freeport, Trinidad &amp; Tobago</p><a href="tel:+18686155323">(868) 615-5323</a><a href="mailto:sansoucitrading@gmail.com">sansoucitrading@gmail.com</a></div>
+          <div><h2>Keep in touch</h2><a href="https://www.instagram.com/greenbeard2020/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.facebook.com/greenbeardgardenandgift/" target="_blank" rel="noopener">Facebook ↗</a><a href="/my/home">My account</a></div>
+        </div>
+        <div class="gb-footer-credit">Developed by Spxcorp Limited.</div>
       </div>
     </xpath>
   </template>

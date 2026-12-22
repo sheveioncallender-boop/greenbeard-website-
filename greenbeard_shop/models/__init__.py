@@ -1,1 +1,1 @@
-from . import product, website
+from . import product, website, pos_config

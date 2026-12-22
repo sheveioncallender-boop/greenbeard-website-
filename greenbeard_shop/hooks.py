@@ -29,7 +29,7 @@ def post_init_hook(env):
                    'email': 'sansoucitrading@gmail.com', 'website': 'https://greenbeard.spxcorp.site',
                    'primary_color': '#294B34', 'secondary_color': '#72814C'})
     site.write({'name': 'Green Beard Garden & Gift Shop', 'logo': logo,
-                'homepage_url': '/greenbeard', 'greenbeard_brand': True,
+                'homepage_url': '/greenbeard', 'greenbeard_brand': True, 'configurator_done': True,
                 'social_facebook': 'https://www.facebook.com/greenbeardgardenandgift/',
                 'social_instagram': 'https://www.instagram.com/greenbeard2020/'})
     for index, (name, url) in enumerate([
@@ -43,8 +43,6 @@ def post_init_hook(env):
     products = env['product.template'].search([('greenbeard_catalogue', '=', True)])
     products.write({'company_id': company.id, 'website_id': site.id})
     pos = env['pos.config'].search([('company_id', '=', company.id)])
-    if not pos:
-        pos = env['pos.config'].with_company(company).create({'name': 'Greenbeard Shop'})
     pos.write({'receipt_header': 'Green Beard Garden & Gift Shop\n134 Mission Road, Freeport\n(868) 615-5323',
                'receipt_footer': 'Thank you for growing with Green Beard.\nDeveloped by Spxcorp Limited.'})
     params.set_param(SNAPSHOT, json.dumps(old))

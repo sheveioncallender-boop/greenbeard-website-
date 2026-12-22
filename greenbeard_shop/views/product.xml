@@ -23,7 +23,7 @@
               <field name="greenbeard_care"/>
             </group>
           </group>
-          <div class="alert alert-info" invisible="not greenbeard_catalogue or greenbeard_price_verified">
+          <div class="alert alert-info" role="status" invisible="not greenbeard_catalogue or greenbeard_price_verified">
             This item is awaiting price review. Confirm the price, tax treatment, size and availability before publishing it or enabling it in POS.
           </div>
         </page>

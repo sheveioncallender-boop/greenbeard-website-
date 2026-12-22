@@ -16,3 +16,9 @@ class GreenbeardWebsite(http.Controller):
             ('company_id', 'in', [False, request.website.company_id.id]),
         ], limit=8, order='website_sequence, id')
         return request.render('greenbeard_shop.home', {'featured_products': products})
+
+    @http.route('/greenbeard/thanks', type='http', auth='public', website=True, sitemap=False)
+    def thanks(self, **kwargs):
+        if not request.website.greenbeard_brand:
+            return request.not_found()
+        return request.render('greenbeard_shop.contact_thanks')

@@ -51,3 +51,18 @@ class TestHomepage(HttpCase):
         self.assertIn('Make room', response.text)
         self.assertIn('Developed by Spxcorp Limited.', response.text)
         self.assertNotIn('Rose — Claire Austin', response.text)
+
+    def test_contact_page_has_real_details_and_native_form(self):
+        response = self.url_open('/contactus')
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('gb-contact-hero', response.text)
+        self.assertIn('sansoucitrading@gmail.com', response.text)
+        self.assertIn('/website/form/', response.text)
+        self.assertNotIn('555-555', response.text)
+        self.assertNotIn('Fake Buena Vista', response.text)
+
+    def test_public_shop_hides_pending_prices_and_products(self):
+        response = self.url_open('/shop')
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn('Rose — Claire Austin', response.text)
+        self.assertNotIn('Rose — Thomas', response.text)

@@ -14,7 +14,7 @@
             <div class="gb-actions"><a class="gb-button" href="/shop">Explore the shop <span aria-hidden="true">↗</span></a><a class="gb-text-link" href="#visit">Come say hello</a></div>
             <div class="gb-hero-note"><span class="gb-note-mark" aria-hidden="true">✳</span><span>Rooted in Freeport.<br/><strong>Growing with you.</strong></span></div>
           </div>
-          <div class="gb-hero-photo"><img src="/greenbeard_shop/static/src/img/cover.jpg" alt="Green Beard Garden and Gift Shop, with a collection of colourful succulents" fetchpriority="high"/><span class="gb-photo-caption">Find your next green companion.</span></div>
+          <div class="gb-hero-photo"><img src="/greenbeard_shop/static/src/img/rose-thomas-a-becket.jpg" alt="Deep pink Thomas à Becket roses from Green Beard’s collection" fetchpriority="high"/><span class="gb-photo-caption">Find your next green companion.</span></div>
         </section>
         <section class="gb-service-strip" aria-label="Shopping with Green Beard">
           <div><span aria-hidden="true">01</span><p><strong>Visit the garden shop</strong><br/>134 Mission Road, Freeport</p></div>
@@ -84,5 +84,24 @@
         <div class="gb-footer-credit">Developed by Spxcorp Limited.</div>
       </div>
     </xpath>
+  </template>
+  <template id="brand_header_contact" inherit_id="website.header_text_element" name="Greenbeard header contact">
+    <xpath expr="//li" position="attributes"><attribute name="t-if">not website.greenbeard_brand</attribute></xpath>
+    <xpath expr="//li" position="after"><li t-if="website.greenbeard_brand" t-attf-class="#{_item_class}"><a href="tel:+18686155323" class="nav-link o_nav-link_secondary p-2"><i class="fa fa-phone me-1" aria-hidden="true"/><small>(868) 615-5323</small></a></li></xpath>
+  </template>
+  <template id="brand_contact" inherit_id="website.contactus" name="Greenbeard Contact Us">
+    <xpath expr="//section[hasclass('s_title')]" position="attributes"><attribute name="t-if">not website.greenbeard_brand</attribute></xpath>
+    <xpath expr="//section[hasclass('s_title')]" position="before">
+      <section t-if="website.greenbeard_brand" class="gb-contact-hero"><div><p class="gb-eyebrow">LET’S TALK PLANTS</p><h1>Something on<br/>your <em>mind?</em></h1><p>Find your next plant, ask about delivery or plan a visit.<br/>We’d love to hear from you.</p></div><img src="/greenbeard_shop/static/src/img/rose-claire-austin.jpg" alt="White Claire Austin roses"/></section>
+    </xpath>
+    <xpath expr="//section[hasclass('s_text_block')]" position="attributes"><attribute name="class" add="gb-contact-section" separator=" "/></xpath>
+    <xpath expr="//p[hasclass('lead')]" position="replace"><p class="lead"><t t-if="website.greenbeard_brand">Send us a note about plants, gifts or delivery. Include the plants you’re interested in and your location so we can help.</t><t t-else="">Contact us about our company or services.</t></p></xpath>
+    <xpath expr="//div[hasclass('col-lg-4')]" position="replace">
+      <aside class="col-lg-4 offset-lg-1 mt-4 mt-lg-0 gb-contact-aside"><p class="gb-eyebrow">COME SAY HELLO</p><h2 t-out="website.company_id.name"/><p t-field="website.company_id.street"/><p><span t-field="website.company_id.city"/>, <span t-field="website.company_id.country_id.name"/></p><a t-att-href="'tel:' + (website.company_id.phone or '')" t-out="website.company_id.phone"/><a t-att-href="'mailto:' + (website.company_id.email or '')" t-out="website.company_id.email"/><hr/><h3>Delivery across Trinidad &amp; Tobago</h3><p>Send us your location for a delivery quote. Charges depend on your location.</p><a class="gb-direction-link" href="https://www.google.com/maps/search/?api=1&amp;query=Green+Beard+Garden+Gift+Shop+134+Mission+Road+Freeport" target="_blank" rel="noopener">Get directions ↗</a></aside>
+    </xpath>
+    <xpath expr="//form[@id='contactus_form']" position="attributes"><attribute name="t-att-data-success-page">'/greenbeard/thanks' if website.greenbeard_brand else '/contactus-thank-you'</attribute></xpath>
+  </template>
+  <template id="contact_thanks" name="Thanks — Greenbeard">
+    <t t-call="website.layout"><div id="wrap" class="gb-contact-thanks"><p class="gb-eyebrow">THANK YOU FOR GETTING IN TOUCH</p><h1>Your message<br/>is <em>on its way.</em></h1><p>We’ll get back to you as soon as we can.</p><a class="btn btn-primary" href="/">Back to the garden shop</a></div></t>
   </template>
 </odoo>

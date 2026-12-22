@@ -1,0 +1,12 @@
+.o_web_client .o_main_navbar {
+  background: #294b34;
+  border-bottom: 1px solid #203e2a;
+  --NavBar-entry-backgroundColor: #294b34;
+  --NavBar-entry-color: #fff;
+  --NavBar-entry-backgroundColor--hover: #3d6244;
+  .o_menu_brand, .o_menu_toggle, .o_nav_entry, .o_menu_sections > button,
+  .o_menu_sections > .dropdown > button, .o_menu_systray > * > button,
+  .o_menu_systray .dropdown-toggle { color: #fff; background-color: transparent; }
+  .o_menu_brand:hover, .o_nav_entry:hover, .o_menu_sections > button:hover,
+  .o_menu_systray .dropdown-toggle:hover { color:#fff; background-color:#3d6244; }
+}
